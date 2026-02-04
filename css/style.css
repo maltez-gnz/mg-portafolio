@@ -1,3 +1,8 @@
+
+/* ==============================
+   VARIABLES
+============================== */
+
 :root{
     --bg-dark:#0b1220;
     --bg-card:#0f1b2e;
@@ -8,6 +13,9 @@
     --white:#ffffff;
 }
 
+/* ==============================
+   RESET & BASE
+============================== */
 
 *{
     margin:0;
@@ -28,13 +36,20 @@ section{
     padding:90px 20px;
 }
 
+/* ==============================
+   LAYOUT
+============================== */
+
 .container{
     max-width:1100px;
     margin:0 auto;
     text-align:center;
 }
 
-/* NAV */
+/* ==============================
+   NAV
+============================== */
+
 header{
   position:fixed;
   width:100%;
@@ -69,9 +84,17 @@ nav a{
   transition:.3s;
 }
 
+nav a.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
 nav a:hover{ color:var(--primary); }
 
-/* HERO */
+/* ==============================
+   HERO
+============================== */
+
 #inicio{ padding-top:150px; }
 
 .hero-logo{
@@ -88,7 +111,10 @@ h1{ font-size:42px; margin-bottom:15px; }
   color:var(--muted);
 }
 
-/* BOTONES */
+/* ==============================
+   BOTONES
+============================== */
+
 .btn-group{
   display:flex;
   justify-content:center;
@@ -103,7 +129,6 @@ h1{ font-size:42px; margin-bottom:15px; }
   color:#fff;
   font-weight:600;
   box-shadow:0 10px 30px rgba(43,176,255,.45);
-  transition:.3s;
 }
 
 .btn:hover{
@@ -111,7 +136,10 @@ h1{ font-size:42px; margin-bottom:15px; }
   box-shadow:0 15px 40px rgba(43,176,255,.65);
 }
 
-/* TITULOS */
+/* ==============================
+   TITULOS & TEXTO
+============================== */
+
 h2{
   font-size:30px;
   margin-bottom:20px;
@@ -124,7 +152,10 @@ p{
   color:var(--muted);
 }
 
-/* GRID */
+/* ==============================
+   GRID & CARDS
+============================== */
+
 .grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
@@ -137,7 +168,6 @@ p{
   padding:32px;
   border-radius:18px;
   box-shadow:0 15px 45px rgba(0,0,0,.45);
-  transition:.3s;
 }
 
 .card:hover{ transform:translateY(-6px); }
@@ -148,14 +178,20 @@ p{
   margin-bottom:15px;
 }
 
-/* LOGO SECUNDARIO */
+/* ==============================
+   LOGO SECUNDARIO
+============================== */
+
 .logo-secundario{
   width:170px;
   margin:45px auto;
   filter:drop-shadow(0 0 22px rgba(255,255,255,.6));
 }
 
-/* FOOTER */
+/* ==============================
+   FOOTER
+============================== */
+
 footer{
   background:#050914;
   padding:45px 20px;
@@ -184,8 +220,18 @@ footer{
 .socials a:hover{ color:var(--primary); }
 
 /* ==============================
+   TRANSICIONES GLOBALES
+============================== */
+a,
+.btn,
+.card{
+  transition:.3s ease;
+}
+
+/* ==============================
    RESPONSIVE GLOBAL
    ============================== */
+
 @media (max-width: 1024px) {
   section {
     padding: 60px 30px;
@@ -198,16 +244,16 @@ footer{
     gap: 15px;
   }
 
-  .hero-content {
+  .grid {
     text-align: center;
   }
 
-  .hero-buttons {
+  .btn-group {
     flex-direction: column;
     align-items: center;
   }
 
-  .cards-container {
+  .container {
     grid-template-columns: 1fr;
   }
 }
@@ -226,13 +272,63 @@ footer{
   }
 }
 
-.animate {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: all 0.8s ease;
+/* ==============================
+   ACCESIBILIDAD
+============================== */
+
+a:focus,
+.btn:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
 }
 
-.animate.visible {
+.animate {
+  opacity: 1;
+  transform: none;
+}
+
+/*.animate.visible {
   opacity: 1;
   transform: translateY(0);
+}*/
+
+/* ===== MENÚ HAMBURGUESA ===== */
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 6px;
+}
+
+.menu-toggle span {
+  width: 26px;
+  height: 3px;
+  background: var(--text);
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+/* MODO MÓVIL */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  nav ul {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: var(--bg-card);
+    flex-direction: column;
+    gap: 20px;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.6);
+    display: none;
+  }
+
+  nav ul.open {
+    display: flex;
+  }
 }
